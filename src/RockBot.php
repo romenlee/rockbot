@@ -1663,6 +1663,7 @@ class RockBot {
             || mb_strpos($json_result, 'vjsnuxisbot') !== FALSE
             || mb_strpos($json_result, 'usnxusiwnbot') !== FALSE
             || mb_strpos($json_result, 'dnshxjvobot') !== FALSE
+            || mb_strpos($json_result, 'tsss.me') !== FALSE
             || mb_strpos($json_result, '3apa6') !== FALSE // транслит (заработок)
             || (mb_stripos($json_result, 'inline_keyboard') !== FALSE && mb_stripos($json_result, 'forward_date'))
             || (mb_stripos($json_result, '@') !== FALSE && mb_stripos($json_result, 'prava'))
@@ -1708,25 +1709,26 @@ class RockBot {
             || (mb_stripos($json_result, 'доллар') !== FALSE && mb_stripos($json_result, ' лс'))
             || (mb_stripos($json_result, 'доллар') !== FALSE && mb_stripos($json_result, ' личн'))
             || (mb_stripos($json_result, 'доллар') !== FALSE && mb_stripos($json_result, ' личк'))
-            || (mb_stripos($json_result, '$') !== FALSE && mb_stripos($json_result, ' лс'))
-            || (mb_stripos($json_result, '$') !== FALSE && mb_stripos($json_result, ' личн'))
-            || (mb_stripos($json_result, '$') !== FALSE && mb_stripos($json_result, ' личк'))
-            || (mb_stripos($json_result, 'руб') !== FALSE && mb_stripos($json_result, ' лс'))
-            || (mb_stripos($json_result, 'руб') !== FALSE && mb_stripos($json_result, ' личн'))
-            || (mb_stripos($json_result, 'руб') !== FALSE && mb_stripos($json_result, ' личк'))
-            || (mb_stripos($json_result, 'получ') !== FALSE && mb_stripos($json_result, ' лс'))
-            || (mb_stripos($json_result, 'получ') !== FALSE && mb_stripos($json_result, ' л.с'))
-            || (mb_stripos($json_result, 'получ') !== FALSE && mb_stripos($json_result, ' личн'))
-            || (mb_stripos($json_result, 'получ') !== FALSE && mb_stripos($json_result, ' личк'))
-            || (mb_stripos($json_result, 'доход') !== FALSE && mb_stripos($json_result, ' лс'))
-            || (mb_stripos($json_result, 'доход') !== FALSE && mb_stripos($json_result, ' личн'))
-            || (mb_stripos($json_result, 'доход') !== FALSE && mb_stripos($json_result, ' личк'))
-            || (mb_stripos($json_result, 'доход') !== FALSE && mb_stripos($json_result, ' л.с'))
-            || (mb_stripos($json_result, 'прибыль') !== FALSE && mb_stripos($json_result, ' личн'))
-            || (mb_stripos($json_result, 'прибыль') !== FALSE && mb_stripos($json_result, ' личк'))
-            || (mb_stripos($json_result, 'прибыль') !== FALSE && mb_stripos($json_result, ' личк'))
-            || (mb_stripos($json_result, 'прибыль') !== FALSE && mb_stripos($json_result, ' л.с'))
-            || (mb_stripos($json_result, 'прибыль') !== FALSE && mb_stripos($json_result, ' зараб'))
+            || (mb_stripos($json_result, 'скину') !== FALSE && mb_stripos($json_result, 'ozon') !== FALSE)
+            || (mb_stripos($json_result, '$') !== FALSE && mb_stripos($json_result, ' лс') !== FALSE)
+            || (mb_stripos($json_result, '$') !== FALSE && mb_stripos($json_result, ' личн') !== FALSE)
+            || (mb_stripos($json_result, '$') !== FALSE && mb_stripos($json_result, ' личк') !== FALSE)
+            || (mb_stripos($json_result, 'руб') !== FALSE && mb_stripos($json_result, ' лс') !== FALSE)
+            || (mb_stripos($json_result, 'руб') !== FALSE && mb_stripos($json_result, ' личн') !== FALSE)
+            || (mb_stripos($json_result, 'руб') !== FALSE && mb_stripos($json_result, ' личк') !== FALSE)
+            || (mb_stripos($json_result, 'получ') !== FALSE && mb_stripos($json_result, ' лс') !== FALSE)
+            || (mb_stripos($json_result, 'получ') !== FALSE && mb_stripos($json_result, ' л.с') !== FALSE)
+            || (mb_stripos($json_result, 'получ') !== FALSE && mb_stripos($json_result, ' личн') !== FALSE)
+            || (mb_stripos($json_result, 'получ') !== FALSE && mb_stripos($json_result, ' личк') !== FALSE)
+            || (mb_stripos($json_result, 'доход') !== FALSE && mb_stripos($json_result, ' лс') !== FALSE)
+            || (mb_stripos($json_result, 'доход') !== FALSE && mb_stripos($json_result, ' личн') !== FALSE)
+            || (mb_stripos($json_result, 'доход') !== FALSE && mb_stripos($json_result, ' личк') !== FALSE)
+            || (mb_stripos($json_result, 'доход') !== FALSE && mb_stripos($json_result, ' л.с') !== FALSE)
+            || (mb_stripos($json_result, 'прибыль') !== FALSE && mb_stripos($json_result, ' личн') !== FALSE)
+            || (mb_stripos($json_result, 'прибыль') !== FALSE && mb_stripos($json_result, ' личк') !== FALSE)
+            || (mb_stripos($json_result, 'прибыль') !== FALSE && mb_stripos($json_result, ' личк') !== FALSE)
+            || (mb_stripos($json_result, 'прибыль') !== FALSE && mb_stripos($json_result, ' л.с') !== FALSE)
+            || (mb_stripos($json_result, 'прибыль') !== FALSE && mb_stripos($json_result, ' зараб') !== FALSE)
             || (mb_stripos($json_result, 'удал') !== FALSE && mb_stripos($json_result, ' лс') !== FALSE)
             || (mb_stripos($json_result, 'удал') !== FALSE && mb_stripos($json_result, 'личн') !== FALSE)
             || (mb_stripos($json_result, 'удал') !== FALSE && mb_stripos($json_result, 'личк') !== FALSE)
@@ -1734,23 +1736,22 @@ class RockBot {
             || (mb_stripos($json_result, 'ставки') !== FALSE && mb_stripos($json_result, 'спорт') !== FALSE)
             || (mb_stripos($json_result, 'доступным') !== FALSE && mb_stripos($json_result, 'ценам') !== FALSE)
             || (mb_stripos($json_result, '$') !== FALSE && mb_stripos($json_result, 'пиши') !== FALSE)
-            || (mb_stripos($json_result, 'https://') !== FALSE && mb_stripos($json_result, 'κазин'))//транслит
-            || (mb_stripos($json_result, 'https://') !== FALSE && mb_stripos($json_result, 'κaзин'))//транслит
-            || (mb_stripos($json_result, 'https://') !== FALSE && mb_stripos($json_result, 'кaзuн'))//транслит
-            || (mb_stripos($json_result, 'https://') !== FALSE && mb_stripos($json_result, 'ᴋазин'))//транслит
-            || (mb_stripos($json_result, 'https://') !== FALSE && mb_stripos($json_result, 'ᴋазuн'))//транслит
-            || (mb_stripos($json_result, 'https://') !== FALSE && mb_stripos($json_result, 'ка3ик'))//транслит
+            || (mb_stripos($json_result, 'https://') !== FALSE && mb_stripos($json_result, 'κазин') !== FALSE)//транслит
+            || (mb_stripos($json_result, 'https://') !== FALSE && mb_stripos($json_result, 'κaзин') !== FALSE)//транслит
+            || (mb_stripos($json_result, 'https://') !== FALSE && mb_stripos($json_result, 'кaзuн') !== FALSE)//транслит
+            || (mb_stripos($json_result, 'https://') !== FALSE && mb_stripos($json_result, 'ᴋазин') !== FALSE)//транслит
+            || (mb_stripos($json_result, 'https://') !== FALSE && mb_stripos($json_result, 'ᴋазuн') !== FALSE)//транслит
+            || (mb_stripos($json_result, 'https://') !== FALSE && mb_stripos($json_result, 'ка3ик') !== FALSE)//транслит
             || (mb_stripos($json_result, 'купить') !== FALSE && mb_stripos($json_result, 'звезд') !== FALSE)
             || (mb_stripos($json_result, 'куп') !== FALSE && mb_stripos($json_result, 'usdt') !== FALSE)
-            || (mb_stripos($json_result, 'каз') !== FALSE && mb_stripos($json_result, 'http'))
-            //|| (mb_stripos($json_result, 'игра') !== FALSE && mb_stripos($json_result, '.net') && mb_stripos($json_result, 'https://'))
-            || (mb_stripos($json_result, 'работ') !== FALSE && mb_stripos($json_result, ' л.') && mb_stripos($json_result, 'с.'))
-            || (mb_stripos($json_result, 'работ') !== FALSE && mb_stripos($json_result, 'онлайн') && mb_stripos($json_result, 'знакомств'))
-            || (mb_stripos($json_result, 'проверь') !== FALSE && mb_stripos($json_result, 'интим') && mb_stripos($json_result, 'фото'))
+            //|| (mb_stripos($json_result, 'игра') !== FALSE && mb_stripos($json_result, '.net') && mb_stripos($json_result, 'https://') !== FALSE)
+            || (mb_stripos($json_result, 'работ') !== FALSE && mb_stripos($json_result, ' л.') !== FALSE && mb_stripos($json_result, 'с.') !== FALSE)
+            || (mb_stripos($json_result, 'работ') !== FALSE && mb_stripos($json_result, 'онлайн') !== FALSE && mb_stripos($json_result, 'знакомств') !== FALSE)
+            || (mb_stripos($json_result, 'проверь') !== FALSE && mb_stripos($json_result, 'интим') !== FALSE && mb_stripos($json_result, 'фото') !== FALSE)
             || (mb_stripos($json_result, 'сделк') !== FALSE && mb_stripos($json_result, 'трейдер') !== FALSE && mb_stripos($json_result, 'торгов') !== FALSE)
             || (mb_stripos($json_result, 'команд') !== FALSE && mb_stripos($json_result, 'человек') !== FALSE && mb_stripos($json_result, 'телефон') !== FALSE)
             || (mb_stripos($json_result, 'одежд') !== FALSE && mb_stripos($json_result, 'цен') !== FALSE && mb_stripos($json_result, 'бренд') !== FALSE)
-            || (mb_stripos($json_result, 'онлайн') !== FALSE && mb_stripos($json_result, 'присоединяйтесь') && mb_stripos($json_result, 'доход'))
+            || (mb_stripos($json_result, 'онлайн') !== FALSE && mb_stripos($json_result, 'присоединяйтесь') !== FALSE && mb_stripos($json_result, 'доход') !== FALSE)
 
         ) {
             $this->telegram->sendAnyRequest('deleteMessage', ['chat_id' => $this->chat_id, 'message_id' => $this->result['message']['message_id']]);
@@ -1819,6 +1820,8 @@ class RockBot {
                 || mb_strpos($text, 'luckywin') !== FALSE
                 || mb_strpos($text, '@ton') !== FALSE
                 || mb_strpos($text, '@miningllc') !== FALSE
+                || (mb_stripos($json_result, 'https://') !== FALSE && mb_stripos($json_result, 't.me') === FALSE)
+                || (mb_stripos($json_result, 'http://') !== FALSE && mb_stripos($json_result, 't.me') === FALSE)
             ) {
                 $this->telegram->sendAnyRequest('deleteMessage', ['chat_id' => $this->chat_id, 'message_id' => $this->result['message']['message_id']]);
             }
