@@ -234,10 +234,10 @@ class RockBot {
             $date = date('Y-m-d 00:00:00');
             $msg = "$date\n";
             foreach ($links as $l) {
+                // delete emojies
+                $l = trim(preg_replace('/^[\x{1F300}-\x{1FAFF}\x{2600}-\x{27BF}\s]+|[\x{1F300}-\x{1FAFF}\x{2600}-\x{27BF}\s]+$/u', '', $l));
                 $sep = mb_strpos($l, ' - ');
                 if ($sep !== false) {
-                    // delete emojies
-                    $l = trim(preg_replace('/^[\x{1F300}-\x{1FAFF}\x{2600}-\x{27BF}\s]+|[\x{1F300}-\x{1FAFF}\x{2600}-\x{27BF}\s]+$/u', '', $l));
                     $artist = addcslashes(trim(mb_substr($l, 0, $sep)), "'");
                     $info_artist = $this->dbh->query("SELECT * from artist WHERE artist_name='{$artist}' LIMIT 1;", PDO::FETCH_ASSOC)->fetch();
                     $album = addcslashes(mb_substr($l, $sep + 3), "'");
