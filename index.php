@@ -37,7 +37,7 @@ new RockBot($type);
 
 use Telegram\Bot\Exceptions\TelegramSDKException;
 
-$token = "1194011134:AAHSvXAX1yQtvz1kGC4zKe0j-QVI5Kepphs";
+$token = Env::get('TELEGRAM_TOKEN');
 
 $music_resources = array(
     't.me' => array('name' => "🎧 СЛУШАТЬ ⏯", 'db_field' => 't_me',), // \ud83d\udd09 \ud83d\udd0a
@@ -89,7 +89,7 @@ try {
     }
 
     $pdo_opt = array(PDO::ATTR_PERSISTENT => true);
-    $dbh = new PDO('mysql:host=pixis.mysql.tools;dbname=pixis_rockbot;charset=utf8', 'pixis_rockbot', '1&sV08S@tt', $pdo_opt);
+    $dbh = new PDO('mysql:host=' . Env::get('DB_HOST') . ';dbname=' . Env::get('DB_NAME') . ';charset=utf8', Env::get('DB_USER'), Env::get('DB_PASSWORD'), $pdo_opt);
     $fp = fopen('log.txt', 'at');
     fwrite($fp, "$date\n");
     if (!empty($result)) {

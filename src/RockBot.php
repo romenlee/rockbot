@@ -119,7 +119,7 @@ class RockBot {
         $this->y = date('Y');
 		try {
 			$pdo_opt = array(PDO::ATTR_PERSISTENT => true, PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION);
-			$this->dbh = new PDO('mysql:host=pixis.mysql.tools;dbname=pixis_rockbot;charset=utf8', 'pixis_rockbot', '1&sV08S@tt', $pdo_opt);
+			$this->dbh = new PDO('mysql:host=' . Env::get('DB_HOST') . ';dbname=' . Env::get('DB_NAME') . ';charset=utf8', Env::get('DB_USER'), Env::get('DB_PASSWORD'), $pdo_opt);
 			$this->settings = $this->dbh->query('SELECT * from settings LIMIT 1;', PDO::FETCH_ASSOC)->fetch();
 			if ($type === 'cron') {
 				$this->executeCron();

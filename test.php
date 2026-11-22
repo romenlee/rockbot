@@ -30,14 +30,14 @@ $date = date('H:i:s');
 return;
 phpinfo();
 /*use InstaLite\InstaLite;
-$instagram = new InstaLite("new_rock_albums", "первая работа в одессе с маленькой беквы+бейдж");
+$instagram = new InstaLite(Env::get('INSTAGRAM_LOGIN'), Env::get('INSTAGRAM_PASSWORD'));
 prn($instagram);*/
 //prn($instagram->uploadPhoto('img/1588757590.jpg', 'text #hashtag'));
 //die;
 $pdo_opt = array(
     PDO::ATTR_PERSISTENT => true,
 );
-$dbh = new PDO('mysql:host=pixis.mysql.tools;dbname=pixis_rockbot;charset=utf8', 'pixis_rockbot', '1&sV08S@tt', $pdo_opt);
+$dbh = new PDO('mysql:host=' . Env::get('DB_HOST') . ';dbname=' . Env::get('DB_NAME') . ';charset=utf8', Env::get('DB_USER'), Env::get('DB_PASSWORD'), $pdo_opt);
 //$res = $dbh->exec("set character_set_client='utf8'");
 //$res = $dbh->exec("set character_set_results='utf8'");
 //$res1 = $dbh->exec("INSERT INTO post (text, is_finished) VALUES('A{$date}', 0)");
@@ -156,7 +156,7 @@ prn($video_id);
 parse_str($content, $ytarr);
 $player_response = json_decode($ytarr['player_response'], true);
 prn($player_response['videoDetails']['title']);*/
-$api_key = 'AIzaSyDJjTBG3HPioF_WeLURsCUnuWHahxWxAu8';
+$api_key = Env::get('YOUTUBE_API_KEY');
 $json_result = file_get_contents("https://www.googleapis.com/youtube/v3/videos?id=$video_id&key=$api_key&part=snippet&fields=items(snippet(title))");
 $result = json_decode($json_result, true);
 prn($result['items'][0]['snippet']['title']);
@@ -167,13 +167,13 @@ prn(preg_match($mask, $str, $matches));
 prn($matches);*/
 //fixme если нет альбома и хештеов то не работает и если ссылки через пробел от хештегов
 $post_mask = '/^([^-]+?)\s*-\s*([^-#]+)-?\s*(\w*)\s*(#.*)?\s*(https?\:\/\/.+)?$/i';
-//$token = "1194011134:AAHSvXAX1yQtvz1kGC4zKe0j-QVI5Kepphs";
+//$token = Env::get('TELEGRAM_TOKEN');
 //$telegram = new MyApi($token);
 //$telegram->sendMessage(['chat_id' => 114082814, 'text' => 'test.php']);
 //$rockBot = new RockBot();
 
-$vk_token='16fc2f5b5a5113af3f084ea3fd79af6f05f72445e2d58a695eedee95d3fc0226532669eb84eff62343855';
-$vk_token='16bb69f6007b2316b0bc246e446fae053e03e9b49a0b911022be7adb410a9114f06dbfd1bdda69aef41f9';
+$vk_token = Env::get('VK_TOKEN_OLD');
+$vk_token = Env::get('VK_TOKEN');
 
 $vk = "https://api.vk.com/method/wall.post?owner_id=-48186614&friends_only=0&from_group=1&message=test&attachments=&v=5.103&access_token={$vk_token}";
 $vk = "https://api.vk.com/method/wall.post";
@@ -309,7 +309,7 @@ function getVkAudios()
 {
 $vk = new VK\Client\VKApiClient('5.101');
     $ret = array();
-    $a = "https://api.vk.com/method/audio.getUploadServer?&access_token=" . '16bb69f6007b2316b0bc246e446fae053e03e9b49a0b911022be7adb410a9114f06dbfd1bdda69aef41f9' . "&v=" . '5.101';
+    $a = "https://api.vk.com/method/audio.getUploadServer?&access_token=" . Env::get('VK_TOKEN') . "&v=" . '5.101';
     $uploadAudioServer = json_decode(file_get_contents($a), true);
 
     if (empty($uploadAudioServer) || empty($uploadAudioServer['response']['upload_url'])) {
@@ -334,7 +334,7 @@ prn($audioUpload);
             'audio' => $audioUpload['audio'],
             'hash' => $audioUpload['hash'],
             'v' => '5.101',
-            'access_token' => '16bb69f6007b2316b0bc246e446fae053e03e9b49a0b911022be7adb410a9114f06dbfd1bdda69aef41f9',
+            'access_token' => Env::get('VK_TOKEN'),
         );
         $audioName = explode('--', $file);
         if (!empty($audioName[1])) {
