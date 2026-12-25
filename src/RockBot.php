@@ -86,7 +86,7 @@ class RockBot {
             'search_link' => 'https://www.deezer.com/search/{search_text}',
         ),
         'last.fm' => array(
-            'name' => 'last.fm', 'db_field' => 'last_fm', 'parser_name' => 'lastfm', 'image' => 4, 'format' => " ♪ ",
+            'name' => 'last.fm', 'db_field' => 'last_fm', /*'parser_name' => 'lastfm',*/ 'image' => 4, 'format' => " ♪ ",
             'search_link' => 'https://www.last.fm/search?q={search_text}', 'default' => 1,
         ),
         'soundcloud.com' => array(
